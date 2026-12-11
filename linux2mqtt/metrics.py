@@ -521,7 +521,7 @@ class DiskUsageMetrics(BaseMetric):
             disk = psutil.disk_usage(self.mountpoint)
 
             result = subprocess.run(
-                ["du", "-sb", "--", self.mountpoint],
+                ["du", "-x", "-sb", "--", self.mountpoint],
                 capture_output=True,
                 text=True,
                 check=False,
