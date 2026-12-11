@@ -5,6 +5,7 @@ from queue import Queue
 import threading
 import time
 from typing import Any, Self
+import subprocess
 
 import jsons
 import psutil
@@ -517,6 +518,26 @@ class DiskUsageMetrics(BaseMetric):
 
         """
         try:
+            disk = psutil.disk_usage(self.mountpoint)
+
+            result = subprocess.run(
+                ["du", "-sb", "--", self.mountpoint],
+                capture_output=True,
+                text=True,
+                check=True,
+            )
+
+            directory_size = int(result.stdout.split()[0])
+
+            self.polled_result = {
+                "total": float(disk.total) / 1_000_000_000,
+                "used": float(directory_size) / 1_000_000_000,
+                "free": float(disk.free) / 1_000_000_000,
+                "percent": (directory_size / disk.total) * 100,
+            }
+
+
+
             disk = psutil.disk_usage(self.mountpoint)
             self.polled_result = {
                 "total": float(disk.total) / 1_000_000_000,
