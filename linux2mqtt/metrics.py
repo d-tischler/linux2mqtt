@@ -538,13 +538,13 @@ class DiskUsageMetrics(BaseMetric):
 
 
 
-            disk = psutil.disk_usage(self.mountpoint)
-            self.polled_result = {
-                "total": float(disk.total) / 1_000_000_000,
-                "used": float(disk.used) / 1_000_000_000,
-                "free": float(disk.free) / 1_000_000_000,
-                "percent": disk.percent,
-            }
+#            disk = psutil.disk_usage(self.mountpoint)
+#            self.polled_result = {
+#                "total": float(disk.total) / 1_000_000_000,
+#                "used": float(disk.used) / 1_000_000_000,
+#                "free": float(disk.free) / 1_000_000_000,
+#                "percent": disk.percent,
+#            }
         except Exception as ex:
             raise Linux2MqttMetricsException(
                 "Could not gather and publish disk usage data"
