@@ -524,7 +524,7 @@ class DiskUsageMetrics(BaseMetric):
                 ["du", "-sb", "--", self.mountpoint],
                 capture_output=True,
                 text=True,
-                check=True,
+                check=False,
             )
 
             directory_size = int(result.stdout.split()[0])
