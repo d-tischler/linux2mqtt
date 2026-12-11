@@ -9,7 +9,7 @@ import subprocess
 
 import jsons
 import psutil
-from psutil._common import addr
+from psutil._ntuples import addr
 
 from .const import (
     MAX_CPU_INTERVAL,
